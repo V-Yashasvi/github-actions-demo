@@ -1,0 +1,23 @@
+name: First Workflow with Variables
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+env:
+  GREETING: "Hello from GitHub Actions!"
+  DAY_OF_WEEK: "Today is a great day to learn CI/CD."
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print Environment Variables
+        run: |
+          echo "$GREETING"
+          echo "$DAY_OF_WEEK"
+          echo "This workflow was triggered by a $GITHUB_EVENT_NAME event."
